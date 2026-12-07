@@ -1,0 +1,272 @@
+LISTA DE IMAGENES: HELMINTOS (helmintos-estudio)
+
+COMO USAR ESTA LISTA
+- Cada nombre de abajo es el nombre exacto del archivo (sin la extension). Pon la extension que tengas: .jpg, .jpeg, .png, .webp, .gif o .svg.
+- El nombre del archivo es la respuesta de los tests: huevo_fertil.jpg se muestra como "huevo fertil". Escribelo tal cual, en minusculas y sin acentos.
+- La cantidad indicada es la que recomiendo por carpeta; puedes poner mas o menos. Con menos de 5 imagenes en total (estadios + vector + signos) el modo Unir no arranca.
+- estadios, vector y signos entran a Unir, Tarjetas, Test de imagenes y Repaso. ciclo solo se muestra en la Guia (no entra a los tests).
+- Si una carpeta dice 0, no necesita imagenes (puedes dejarla vacia).
+
+============================================================
+NEMATODOS
+============================================================
+
+ASCARIS LUMBRICOIDES+++
+Carpeta: imagenes/ascaris-lumbricoides/
+  estadios/  (6)
+    huevo_fertil
+    huevo_infertil
+    huevo_embrionado_con_larva
+    larva_en_pulmon
+    adulto_hembra
+    adulto_macho
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    transmision_fecal_oral
+  signos/  (3)
+    sindrome_de_loeffler_radiografia
+    obstruccion_intestinal
+    ascariasis_hepatobiliar_ecografia
+  Total ASCARIS LUMBRICOIDES: 11 imagenes
+
+TRICHURIS TRICHIURA+++
+Carpeta: imagenes/trichuris-trichiura/
+  estadios/  (4)
+    huevo_en_limon
+    adulto_hembra
+    adulto_macho
+    adulto_en_colon_endoscopia
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    transmision_fecal_oral
+  signos/  (2)
+    prolapso_rectal
+    colitis_por_trichuris
+  Total TRICHURIS TRICHIURA: 8 imagenes
+
+ENTEROBIUS VERMICULARIS+++
+Carpeta: imagenes/enterobius-vermicularis/
+  estadios/  (4)
+    huevo_en_d
+    hembra_adulta
+    macho_adulto
+    prueba_de_graham
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    transmision_ano_mano_boca
+  signos/  (2)
+    prurito_perianal
+    excoriaciones_perianales
+  Total ENTEROBIUS VERMICULARIS: 8 imagenes
+
+UNCINARIAS (Ancylostoma y Necator)+++
+Carpeta: imagenes/uncinarias/
+  estadios/  (5)
+    huevo
+    larva_rabditiforme
+    larva_filariforme
+    capsula_bucal_ancylostoma
+    bolsa_copulatriz_necator
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    penetracion_cutanea_pies_descalzos
+  signos/  (2)
+    lesion_cutanea_de_entrada
+    anemia_ferropenica
+  Total UNCINARIAS: 9 imagenes
+
+STRONGYLOIDES STERCORALIS.+++
+Carpeta: imagenes/strongyloides-stercoralis/
+  estadios/  (4)
+    larva_rabditiforme_L1
+    larva_filariforme_L3
+    macho_de_vida_libre
+    hembra_partenogenetica
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    penetracion_cutanea
+  signos/  (2)
+    lesion_cutanea_de_entrada
+    hiperinfeccion_radiografia
+  Total STRONGYLOIDES STERCORALIS: 8 imagenes
+
+TRICHINELLA SPIRALIS++++
+Carpeta: imagenes/trichinella-spiralis/
+  estadios/  (4)
+    hembra_adulta_estiquiosoma
+    larva_L1
+    larva_enquistada_en_musculo
+    celula_nodriza
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    carne_de_cerdo_cruda
+  signos/  (2)
+    edema_periorbitario
+    biopsia_muscular
+  Total TRICHINELLA SPIRALIS: 8 imagenes
+
+FILARIAS (Wuchereria, Onchocerca, Mansonella)++++
+Carpeta: imagenes/filarias/
+  estadios/  (4)
+    microfilaria_wuchereria
+    adulto_hembra
+    adulto_macho
+    larva_infectante
+  ciclo/  (2)
+    ciclo_filariasis_linfatica
+    ciclo_oncocercosis
+  vector/  (2)
+    mosquito_vector
+    simulium_vector
+  signos/  (3)
+    elefantiasis
+    hidrocele
+    lesion_ocular_oncocercosis
+  Total FILARIAS: 11 imagenes
+
+============================================================
+CESTODOS
+============================================================
+
+TAENIA SOLIUM
+Carpeta: imagenes/taenia-solium/
+  estadios/  (6)
+    huevo_oncosfera
+    cisticerco
+    escolex_con_ganchos
+    proglotide_gravida
+    utero_7_a_13_ramas
+    adulto_completo
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (2)
+    cerdo_con_cisticercos
+    carne_de_cerdo_con_cisticercos
+  signos/  (3)
+    neurocisticercosis_resonancia
+    cisticercosis_muscular
+    cisticercosis_ocular
+  Total TAENIA SOLIUM: 12 imagenes
+
+TAENIA SAGINATA
+Carpeta: imagenes/taenia-saginata/
+  estadios/  (5)
+    huevo
+    cysticercus_bovis
+    escolex_sin_ganchos
+    proglotide_gravida
+    adulto_completo
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (1)
+    res_con_cisticercos
+  signos/  (1)
+    expulsion_de_proglotides
+  Total TAENIA SAGINATA: 8 imagenes
+
+HYMENOLEPIS NANA
+Carpeta: imagenes/hymenolepis-nana/
+  estadios/  (4)
+    huevo_con_filamentos_polares
+    cisticercoide
+    escolex_con_rostelo
+    adulto
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (0) no necesita imagenes
+  signos/  (0) no necesita imagenes
+  Total HYMENOLEPIS NANA: 5 imagenes
+
+HYMENOLEPIS DIMINUTA
+Carpeta: imagenes/hymenolepis-diminuta/
+  estadios/  (4)
+    huevo_sin_filamentos
+    cisticercoide_en_artropodo
+    escolex_sin_ganchos
+    adulto
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (2)
+    escarabajo_tribolium
+    pulga_de_la_rata
+  signos/  (0) no necesita imagenes
+  Total HYMENOLEPIS DIMINUTA: 7 imagenes
+
+============================================================
+TREMATODOS
+============================================================
+
+SCHISTOSOMA spp.
+Carpeta: imagenes/schistosoma/
+  estadios/  (8)
+    huevo_s_mansoni
+    huevo_s_haematobium
+    huevo_s_japonicum
+    miracidio
+    esporocisto
+    cercaria
+    esquistosomulo
+    pareja_de_adultos
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (3)
+    caracol_biomphalaria
+    caracol_oncomelania
+    caracol_bulinus
+  signos/  (3)
+    dermatitis_por_cercarias
+    fibrosis_de_symmers
+    hematuria_s_haematobium
+  Total SCHISTOSOMA spp.: 15 imagenes
+
+FASCIOLA HEPATICA
+Carpeta: imagenes/fasciola-hepatica/
+  estadios/  (6)
+    huevo_operculado
+    miracidio
+    redia
+    cercaria
+    metacercaria
+    adulto
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (2)
+    caracol_lymnaea
+    berros_con_metacercarias
+  signos/  (2)
+    lesion_hepatica_tomografia
+    ictericia
+  Total FASCIOLA HEPATICA: 11 imagenes
+
+PARAGONIMUS
+Carpeta: imagenes/paragonimus/
+  estadios/  (4)
+    huevo_operculado
+    adulto_grano_de_cafe
+    metacercaria
+    cercaria
+  ciclo/  (1)
+    ciclo_de_vida
+  vector/  (2)
+    cangrejo_de_agua_dulce
+    caracol_aroapyrgus
+  signos/  (2)
+    radiografia_de_torax_quistes
+    esputo_hemoptoico
+  Total PARAGONIMUS: 9 imagenes
+
+============================================================
+TOTALES
+============================================================
+estadios: 68
+ciclo:    15
+vector:   20
+signos:   27
+TOTAL:    130 imagenes
+(para los tests: 115 imagenes; solo para la Guia: 15)
