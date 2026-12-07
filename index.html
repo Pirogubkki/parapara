@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Helmintos: guía y práctica</title>
+<style>
+:root{--bg:#fbf1c7;--cd:#f2e5bc;--tx:#3c3836;--mu:#7c6f64;--az:#076678;--vd:#79740e;--ln:#3c3836;--ro:#9d0006;--nt:#faedb0;--nb:#b57614;--nk:#9d5c00}
+@media(prefers-color-scheme:dark){:root{--bg:#1d2021;--cd:#282828;--tx:#ebdbb2;--mu:#a89984;--az:#83a598;--vd:#b8bb26;--ln:#665c54;--ro:#fb4934;--nt:#32302f;--nb:#fabd2f;--nk:#fabd2f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 ui-monospace,Menlo,Consolas,"Courier New",monospace}
+main{max-width:1000px;margin:auto;padding:20px 16px 40px}
+h1{font-size:1.1rem;color:var(--vd);margin:0 0 4px}h1::before{content:"$ ";color:var(--mu)}
+.s{color:var(--mu);font-size:.85rem;margin-bottom:14px}
+.box{background:var(--cd);border:1px solid var(--ln);padding:12px}
+img{display:block;max-width:100%;max-height:360px;margin:0 auto 12px;border:1px solid var(--ln)}
+label{display:block;font-size:.85rem;color:var(--az);margin:8px 0 2px}
+input{width:100%;padding:7px 9px;font:inherit;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:0}
+input.ok{border-color:var(--vd);border-width:2px}input.no{border-color:var(--ro);border-width:2px}
+.r{font-size:.85rem;margin-top:3px;min-height:1.2em}.r.ok{color:var(--vd)}.r.no{color:var(--ro)}
+button{margin-top:14px;padding:6px 14px;font:inherit;background:transparent;color:var(--tx);border:1px solid var(--ln);border-radius:0;cursor:pointer}
+button:hover{background:var(--az);color:var(--bg)}
+.f{text-align:center;padding:24px}
+.nv button{margin:0 6px 12px 0}.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.gr img{max-height:200px}.gr .s{margin:4px 0 0}
+.op{display:block;width:100%;text-align:left;margin-top:8px;padding:8px 10px}.op.ok{border:2px solid var(--vd)}.op.no{border:2px solid var(--ro)}.op:disabled{cursor:default;color:var(--tx)}.op:disabled:hover{background:transparent}.tg{margin:4px 6px 0 0}
+.box{max-width:640px}.tg.on{background:var(--az);color:var(--bg);border-color:var(--az)}
+.gg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.hd{margin:4px 0 12px}.hd h2{margin:0;color:var(--az);font-size:1.15rem}.hd h2::before{content:"# ";color:var(--mu)}.hd p{margin:2px 0 0;color:var(--mu);font-size:.85rem}
+.c{background:var(--cd);border:1px solid var(--ln);padding:10px 14px}
+.c h3{margin:0 0 6px;font-size:.95rem;color:var(--vd);border-bottom:1px dashed var(--ln);padding-bottom:4px}.c h3::before{content:"## ";color:var(--mu)}
+.c ul{margin:0;padding:0;list-style:none}.c li{margin:5px 0;font-size:.88rem;padding-left:16px;position:relative}.c li::before{content:">";position:absolute;left:0;color:var(--az)}
+li.n{background:var(--nt);border:1px dashed var(--nb);padding:5px 8px 5px 22px}li.n::before{left:8px;color:var(--nb)}li.n b.t{color:var(--nk)}
+.fg{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.fg figure{margin:0;flex:1 1 140px;max-width:220px}.fg img{width:100%;max-height:150px;object-fit:cover;margin:0 auto 4px}.fg figcaption{font-size:.8rem;text-align:center}
+.w{overflow-x:auto;border:1px solid var(--ln);background:var(--cd)}table{border-collapse:collapse;min-width:900px;width:100%;font-size:.8rem}
+th{background:var(--az);color:var(--bg);text-align:left}th,td{padding:6px 9px;border:1px solid var(--ln);vertical-align:top}td:first-child{font-weight:700;color:var(--vd)}
+.card{cursor:pointer;text-align:center}.card img{max-height:260px}.bk{margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.mi{margin:0;padding:3px;width:100%}.mi img{max-height:120px;margin:0 auto;width:100%;object-fit:cover}
+.mi.sel{border:3px solid var(--az)}.mi.ok,.mn.ok{border:2px solid var(--vd)}.mn.no{border:2px solid var(--ro)}.mn{display:block;width:100%;text-align:left;margin-top:6px}.mn:disabled,.mi:disabled{cursor:default;color:var(--tx)}.mn:disabled:hover,.mi:disabled:hover{background:transparent}
+.c ol{margin:0;padding-left:22px}.c ol li{padding-left:2px}.c ol li::before{content:none}
+.gl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px}.gl span{color:var(--mu);font-size:.8rem;min-width:84px}.gl button{margin:0}
+.bn{display:none;border:1px dashed var(--nb);background:var(--nt);padding:8px 10px;margin:0 0 12px;font-size:.85rem}
+</style></head><body><main>
+<h1>helmintos_parasitologia</h1>
+<div class="nv"><button id="mg">[ Guía ]</button><button id="mf">[ Tarjetas ]</button><button id="mu">[ Unir ]</button><button id="mt">[ Test imágenes ]</button><button id="mr">[ Repaso imágenes ]</button><button id="mq">[ Teoría ]</button></div>
+<div class="bn" id="bn"></div><div class="s" id="p"></div><div id="a"></div>
+<script>
+const N=(t,u,s)=>"!"+t+" [["+s+"|"+u+"]]";
+const U={str:"https://www.cdc.gov/strongyloides/hcp/clinical-care/index.html",tri:"https://www.cdc.gov/trichinellosis/hcp/clinical-care/",tri2:"https://www.cdc.gov/parasites/trichinellosis/health_professionals/",lf:"https://www.cdc.gov/filarial-worms/hcp/clinical-care/index.html",onc:"https://www.cdc.gov/filarial-worms/hcp/clinical-care/onchocerciasis.html",sch:"https://www.cdc.gov/schistosomiasis/hcp/treatment/index.html",fas:"https://www.cdc.gov/liver-flukes/hcp/clinical-overview-fasciola/index.html",par:"https://www.cdc.gov/paragonimus/hcp/clinical-overview/index.html"};
+const P=[
+{g:"Nematodos",k:"Ascaris lumbricoides",sl:"ascaris-lumbricoides",s:"Ascariasis · orden Ascaridida",kw:["ascaris","lumbricoides"],
+e:"huevo fértil, huevo infértil, larva en pulmón, adulto hembra, adulto macho",
+f:{enf:"Ascariasis",inf:"Huevo embrionado con larva de segundo estadio",hab:"Intestino delgado (yeyuno e íleon)",via:"Fecal-oral: agua, hortalizas o manos con tierra contaminada",dx:"Huevos fértiles o infértiles en heces; Kato-Katz",tx:"Albendazol, mebendazol"},
+c:[["*Ascaris lumbricoides*; fam. Ascarididae, orden Ascaridida, clase Secernentea.","Enfermedad: ascariasis. Frecuente en zonas cálidas, húmedas y con mal saneamiento."],
+["Hembra 20-35 cm; macho 15-30 cm con cola incurvada y espículas. Boca con tres labios.","**Huevo fértil:** 45-75 µm, ovalado, cubierta mamilada, masa celular única. **Infértil:** 85-90 µm, alargado, lleno de gránulos de proteína."],
+["**Forma infectante:** huevo embrionado con larva de segundo estadio.","Hortalizas mal lavadas o cocidas, agua contaminada, niños que juegan en suelo contaminado y se llevan las manos a la boca."],
+["La migración larvaria (hígado y pulmón) lesiona los alvéolos y causa eosinofilia; los adultos en intestino delgado causan malabsorción y, en carga alta, obstrucción."],
+["**Pulmonar:** tos seca, fiebre, sibilancias, síndrome de Löeffler.","**Intestinal:** a menudo asintomática; cólico, náuseas, vómito, diarrea, desnutrición infantil. Complicaciones: obstrucción intestinal, ascariasis hepatobiliar, pancreatitis, apendicitis."],
+["Heces: coproparasitoscópico directo y de concentración (huevos fértiles e infértiles) y gusanos adultos expulsados; Kato-Katz cuantifica huevos por gramo.","En la migración larvaria las heces pueden salir negativas. Apoyo: biometría (eosinofilia), radiografía de tórax, ecografía, esputo."],
+["Albendazol 400 mg dosis única o mebendazol 100 mg cada 12 h por 3 días. Alternativas: ivermectina y pamoato de pirantel (embarazo, con valoración médica)."]],
+y:["La hembra adulta del intestino delgado pone 200-400 mil huevos al día; salen en heces.","El huevo fértil embriona en el suelo (L1 y L2 dentro del huevo).","El humano ingiere el huevo con L2; eclosiona en el duodeno.","La larva penetra la pared, llega por vasos mesentéricos al hígado y permanece 3-5 días.","Migra por cava inferior, corazón derecho y arterias pulmonares y cae a los alvéolos (L3).","Asciende por bronquios y tráquea, se deglute y llega al intestino delgado.","Muda a L4 y adulto; copulan y la hembra reinicia la puesta."]},
+{g:"Nematodos",k:"Trichuris trichiura",sl:"trichuris-trichiura",s:"Tricuriasis · orden Trichurida",kw:["trichuris","trichiura","tricocefalo"],
+e:"huevo en forma de limón, adulto macho, adulto hembra, adulto en colon",
+f:{enf:"Tricuriasis (trichuriasis)",inf:"Huevo embrionado con larva",hab:"Ciego y colon",via:"Fecal-oral por huevos embrionados en manos, agua o alimentos",dx:"Huevos en forma de limón en heces; Kato-Katz",tx:"Mebendazol, albendazol"},
+c:[["*Trichuris trichiura* (tricocéfalo humano); fam. Trichuridae, clase Adenophorea. Otras especies del género en animales: *T. suis, T. serrata, T. vulpis*.","450 a 1000 millones de casos, sobre todo niños de zonas tropicales sin agua ni saneamiento."],
+["Adultos de 3-5 cm; extremo anterior delgado (3/5 del cuerpo) con el que se fija al ciego. Hembra con extremo posterior recto; macho enrollado con espícula copulatriz.","**Huevo:** pardo, forma de limón, extremos polares no teñidos (45-55 µm)."],
+["Los huevos no embrionados salen en heces y maduran en el suelo; el **huevo con larva** es infectante y se ingiere por manos, agua o alimentos contaminados."],
+["El extremo anterior se introduce en el epitelio del ciego y colon: lesión de mucosa e inflamación que altera la función intestinal; en cargas altas contribuye a anemia."],
+["**Leve:** asintomática. **Moderada a intensa:** dolor y cólico, diarrea persistente con moco, náuseas, vómito, pérdida de apetito y peso.","**Intensa y prolongada:** colitis, síndrome disentérico (sangre, moco, tenesmo), anemia ferropénica, prolapso rectal en niños, desnutrición y retraso del crecimiento."],
+["Heces: directo y concentración (aumenta la sensibilidad en carga baja); Kato-Katz cuantifica huevos por gramo. Proctoscopia o colonoscopia pueden mostrar adultos."],
+["Mebendazol 100 mg cada 12 h por 3 días (inhibe la utilización de glucosa y los microtúbulos) o albendazol 400 mg cada 24 h por 3 días (inhibe microtúbulos y metabolismo energético)."]],
+y:["Eliminación de huevos no embrionados en heces.","Desarrollo en el suelo: estadio de 2 células.","Segmentación avanzada del embrión.","El huevo alcanza la fase infectante al formarse la larva.","Se ingiere el huevo embrionado; las larvas eclosionan en el intestino delgado.","Maduran a adultos en el ciego."]},
+{g:"Nematodos",k:"Enterobius vermicularis",sl:"enterobius-vermicularis",s:"Enterobiasis u oxiuriasis · fam. Oxyuridae",kw:["enterobius","vermicularis","oxiuro"],
+e:"huevo en D, hembra adulta, macho adulto, prueba de Graham",
+f:{enf:"Enterobiasis u oxiuriasis",inf:"Huevo embrionado (madura en 4-6 horas)",hab:"Ciego, apéndice y colon ascendente",via:"Fecal-oral ano-mano-boca, autoinfección y fomites",dx:"Prueba de Graham (cinta adhesiva perianal por la mañana)",tx:"Albendazol, mebendazol"},
+c:[["*Enterobius vermicularis* (oxiuro humano); fam. Oxyuridae, clase Secernentea. Parásito exclusivo del humano, sin reservorio animal.","Cosmopolita; la helmintiasis más frecuente en climas templados, sobre todo en escolares."],
+["Hembra 8-13 mm con cola larga y afilada; macho 2-5 mm con extremo posterior curvado. Alas cefálicas y bulbo esofágico redondeado.","**Huevo:** 50-60 µm, una cara plana y otra convexa (en D), con larva en su interior."],
+["El huevo necesita 4-6 horas para ser infectante. Vías: fecal-oral (manos y fomites), autoinfección por rascado, retroinfección e inhalación."],
+["La hembra grávida migra de noche al ano a depositar huevos: irritación mecánica y reacción inflamatoria local. A veces invade el tracto genital femenino (vulvovaginitis, granulomas pélvicos)."],
+["Suele ser asintomática. Prurito perianal nocturno (también nasal y vulvar), excoriaciones y sobreinfección bacteriana.","Insomnio, irritabilidad, pesadillas, habla dormido, bruxismo."],
+["Buscarlos en heces no sirve. **Prueba de Graham:** cinta adhesiva transparente en la piel perianal por la mañana. Un examen detecta ~60% y siete placas seriadas el 100%."],
+["Albendazol 400 mg o mebendazol 100 mg, dosis única; repetir a las 2 semanas para eliminar larvas recién eclosionadas. Tratar a todos los convivientes."]],
+y:["Los adultos viven en el ciego y colon proximal.","La hembra grávida migra de noche a la región perianal y pone los huevos.","Los huevos maduran en 4-6 horas.","Se ingieren (ano-mano-boca, fomites, inhalación).","Eclosionan en el intestino delgado y las larvas descienden al intestino grueso.","Maduran a adultos en 2-6 semanas."]},
+{g:"Nematodos",k:"Uncinarias",sl:"uncinarias",s:"Ancylostoma duodenale y Necator americanus · gusanos gancho",kw:["uncinaria","ancylostoma","necator","anquilostoma","duodenale","americanus"],
+e:"huevo, larva rabditiforme, larva filariforme, adulto, cápsula bucal",
+f:{enf:"Uncinariasis (anquilostomiasis o necatoriasis)",inf:"Larva filariforme L3",hab:"Duodeno y yeyuno",via:"Penetración activa de L3 por la piel descalza",dx:"Huevos de uncinaria en heces seriadas; no distingue especie",tx:"Albendazol, mebendazol"},
+c:[["*Ancylostoma duodenale* y *Necator americanus*; fam. Ancylostomatidae, orden Rhabditida. Hematófagos, tropicales y subtropicales.","Enfermedad: uncinariasis (anquilostomiasis, necatoriasis)."],
+["Cuerpo cilíndrico con extremo anterior curvado. *A. duodenale* (8-13 mm): cápsula bucal con dos pares de dientes. *N. americanus*: placas cortantes. Macho con bolsa copulatriz; hembra pone 10 000-20 000 huevos al día.","**Huevo:** ovalado, 60 × 40 µm, cubierta delgada y transparente, 4-8 blastómeros."],
+["Ciclo directo, sin hospedero intermediario. **Forma infectante: larva filariforme L3**, que penetra la piel al contacto con suelo contaminado. *A. duodenale* también por vía oral."],
+["Los adultos se fijan a la mucosa y succionan sangre: pérdida crónica de sangre, anemia microcítica hipocrómica y deficiencia de hierro. La migración pulmonar causa eosinofilia (síndrome de Löffler)."],
+["**Cutánea:** prurito y pápulas donde entra la larva. **Pulmonar:** tos, sibilancias, eosinofilia. **Intestinal:** dolor abdominal, náuseas, diarrea, pérdida de peso.","**Crónica:** anemia ferropénica, palidez, fatiga, disnea de esfuerzo, taquicardia."],
+["Coproparasitoscópico seriado; concentración (Ritchie) y Kato-Katz. El huevo no distingue las dos especies (se informa ‘huevos de uncinaria’); identificarlas requiere cultivo larvario o PCR.","Complementarias: biometría (anemia, eosinofilia), ferritina y hierro sérico."],
+["Albendazol 400 mg dosis única (3 días en infección grave) o mebendazol 100 mg cada 12 h por 3 días. Prevención: calzado cerrado y saneamiento."]],
+y:["Los adultos fijos en intestino delgado ponen huevos que salen con las heces.","En suelo húmedo eclosiona la larva rabditiforme L1.","Muda a L2 y luego a larva filariforme L3 (infectante).","L3 penetra la piel (o se ingiere) y entra a vénulas y linfáticos.","Llega por la sangre al corazón y los pulmones y asciende a la tráquea.","Se deglute y madura a adulto en el intestino delgado."]},
+{g:"Nematodos",k:"Strongyloides stercoralis",sl:"strongyloides-stercoralis",s:"Estrongiloidosis · nematodo sui generis",kw:["strongyloides","stercoralis"],
+e:"larva rabditiforme L1, larva filariforme L3, macho de vida libre, hembra partenogenética",
+f:{enf:"Estrongiloidosis",inf:"Larva filariforme L3",hab:"Mucosa duodenal (hembras partenogenéticas)",via:"Penetración cutánea de L3 y autoinfección endógena",dx:"Larvas rabditiformes L1 en heces; cultivo Harada-Mori",tx:"Ivermectina, albendazol"},
+c:[["*Strongyloides stercoralis*. Ciclo dual: **heterogónico** (adultos libres con reproducción sexual en el suelo) y **homogónico** (hembras partenogenéticas en la mucosa duodenal)."],
+["**Macho libre:** ~700 µm, cola curvada y dos espículas cortas. **L1 rabditiforme:** primordio genital evidente; estadio diagnóstico no infectante.","**L3 filariforme:** 500-700 × 20 µm, esófago cilíndrico sin bulbo (mitad del cuerpo), extremo posterior bífido; no se alimenta y resiste hasta 50 días."],
+["Forma infectante: L3 que penetra la piel.","**Autoinfección endógena:** muda prematura de L1 a L3 en la luz intestinal, por décadas. Detonantes de hiperinfección: corticosteroides, coinfección por HTLV-1 y trasplantes."],
+["Hembras en la mucosa duodenal. En la hiperinfección las larvas arrastran enterobacterias a pulmón y SNC: sepsis polimicrobiana con mortalidad mayor de 80% sin tratamiento oportuno."],
+["Diarrea, dolor abdominal; menos frecuente náuseas, vómito, pérdida de peso, estreñimiento. Malabsorción y enteropatía perdedora de proteínas en casos graves. Eosinofilia en la mayoría (hasta 60%)."],
+["El coproparasitoscópico tiene baja sensibilidad (eliminación irregular). Aumentan la sensibilidad la concentración y el cultivo: **Harada-Mori, Dancescu**, larvas en papel filtro. Ayudan el antecedente de zona endémica y la eosinofilia.","Hay que diferenciar las larvas de las de uncinarias."],
+[N("Ivermectina es el tratamiento de primera línea (200 µg/kg por vía oral, 1-2 días); albendazol es alternativa.",U.str,"CDC – Clinical Care of Strongyloides")]],
+y:["La larva L3 penetra la piel.","Se transforma en hembra partenogenética que se aloja en la mucosa duodenal y pone huevos.","Los huevos eclosionan: las larvas L1 salen en heces (estadio diagnóstico).","En el suelo siguen el ciclo heterogónico (adultos libres) u homogónico (L1 a L3).","Autoinfección: L1 muda a L3 dentro del intestino y reinfecta."]},
+{g:"Nematodos",k:"Trichinella spiralis",sl:"trichinella-spiralis",s:"Triquinelosis · nematodo sui generis",kw:["trichinella","spiralis","triquina","triquinosis"],
+e:"larva enquistada en músculo, célula nodriza, hembra adulta, larva L1",
+f:{enf:"Triquinelosis (triquinosis)",inf:"Larva L1 enquistada en carne cruda o mal cocida",hab:"Adulto en intestino delgado y larva en músculo estriado",via:"Ingesta de carne parasitada (cerdo, rata, caballo, oso)",dx:"Biopsia muscular y serología (Western blot)",tx:"Albendazol, mebendazol"},
+c:[["*Trichinella spiralis*: el nematodo más pequeño que parasita al humano y el parásito intracelular más grande. Un solo hospedero es definitivo e intermediario."],
+["Hembra adulta con **estíquiosoma**, vulva y útero con larvas (vivípara). La larva L1 recién nacida se enquista en el músculo."],
+["Ingesta de carne cruda o insuficientemente cocida y de embutidos sin control sanitario. Ciclos doméstico (cerdo, rata, sinantrópicos) y silvestre (oso, zorro, carroña). Distribución mundial."],
+["**Célula nodriza:** la larva reside en un miocito estriado. El antígeno TSL-1 detiene el ciclo celular en G2/M, el VEGF genera una red capilar perinuclear y se forma una cápsula de colágeno IV y VI que evade la inmunidad."],
+["**Fase intestinal (primeros 5 días):** náuseas, vómito, cefalea, dolor abdominal, diarrea.",N("Fase de invasión muscular: fiebre, mialgias, edema (sobre todo facial) y eosinofilia por migración de las larvas.",U.tri2,"CDC – Resources for Health Professionals (Trichinellosis)")],
+["**Parasitológico:** coproparasitoscópico de concentración y biopsia muscular (bíceps, tríceps, glúteos, gemelos). **Inmunológico:** hemaglutinación, Western blot, floculación."],
+[N("Albendazol o mebendazol; con albendazol, 400 mg dos veces al día por 8-14 días. En casos graves a veces se agregan esteroides.",U.tri,"CDC – Clinical Care of Trichinellosis")]],
+y:["Se ingiere carne con larvas enquistadas.","En el intestino delgado se liberan y maduran a adultos (fase intestinal).","La hembra vivípara libera larvas L1.","Las larvas invaden el músculo estriado.","Forman la célula nodriza y se enquistan (fase crónica).","Otro hospedero ingiere la carne y se repite el ciclo."]},
+{g:"Nematodos",k:"Filarias",sl:"filarias",s:"Wuchereria bancrofti, Onchocerca volvulus, Mansonella · filariasis",kw:["filaria","wuchereria","bancrofti","onchocerca","volvulus","mansonella","brugia","loa"],
+e:"microfilaria, adulto, vector, nódulo, elefantiasis",
+f:{enf:"Filariasis linfática y oncocercosis (ceguera de los ríos)",inf:"Larva filariforme inoculada por el vector",hab:"Linfáticos (Wuchereria) o tejido subcutáneo (Onchocerca)",via:"Picadura de mosquito o díptero hematófago (Simulium en oncocercosis)",dx:"Microfilarias en sangre (gota gruesa, Knott) o biopsia de piel",tx:"Dietilcarbamazina, ivermectina, doxiciclina"},
+c:[["Orden Spirurida, superfamilia Filarioidea. Linfáticos: *Wuchereria bancrofti, Brugia*. Subcutáneo: *Onchocerca volvulus, Loa loa*. Cavidades: *Mansonella*. En México: *W. bancrofti, M. ozzardi, O. volvulus*.","Enfermedades: filariasis linfática (elefantiasis), oncocercosis (ceguera de los ríos, mal morado)."],
+["**W. bancrofti:** hembra 6-10 cm, macho 3-4 cm, ovovivípara. Microfilaria con vaina transparente y núcleos que no llegan a la punta de la cola.","Estadios: adulto (dimorfismo sexual), microfilaria (hasta 300 µm) y larva rabditoide y filariforme (en el vector)."],
+["Definitivo: humano. Intermediario: mosquitos (Culicidae), flebótomos o tábanos; *Onchocerca* por *Simulium* (moscas negras de ríos rápidos).","La larva pasa por el estómago y el tórax del vector, va a la probóscide, busca el sistema linfático y muda a adulto; produce microfilarias tras ~1 año."],
+["Los componentes de las filarias son alergénicos y originan la inflamación. Los adultos muertos causan granuloma y fibrosis; la obstrucción linfática lleva a elefantiasis.","***Wolbachia pipientis***, endosimbionte, es indispensable para el parásito; su liberación tras la muerte larval activa TLR2/TLR4 y causa inflamación aguda."],
+["**Linfática:** tras 1-18 meses, dolor y edema en genitales, ingle o extremidades; epididimitis, orquitis, hidrocele, linfadenitis; elefantiasis en pocos casos.","**Oncocercosis:** nódulos, dermatitis, alteración de la pigmentación, hiperqueratosis, atrofia cutánea; las microfilarias invaden el ojo y pueden causar ceguera."],
+["**Linfática:** gota gruesa (Giemsa o hematoxilina); si falla, concentración (Knott, microhematocrito); biopsia de ganglio; antígenos circulantes (alta sensibilidad); rayos X de contraste.","**Oncocercosis:** biopsia de piel o nódulo, microfilarias en el ojo y prueba de Mazzotti (50 mg de dietilcarbamazina)."],
+[N("Filariasis linfática: dietilcarbamazina (DEC) es el fármaco de elección; no corrige el linfedema ya establecido.",U.lf,"CDC – Clinical Treatment of Lymphatic Filariasis"),N("Oncocercosis: ivermectina mata microfilarias pero no adultos; la doxiciclina no es tratamiento estándar (tu diapositiva la menciona contra Wolbachia).",U.onc,"CDC – Clinical Treatment of Onchocerciasis")]],
+y:["El vector pica e inocula la larva infectante.","Las larvas llegan al sistema linfático (o al tejido subcutáneo en *Onchocerca*).","Mudan y crecen hasta adultos.","Las hembras producen microfilarias, que pasan a la sangre (o piel).","El vector ingiere microfilarias con la sangre.","En el vector se transforman en larvas rabditoides y luego filariformes y migran a la probóscide."]},
+{g:"Cestodos",k:"Taenia solium",sl:"taenia-solium",s:"Teniasis y cisticercosis · tenia del cerdo (la solitaria)",kw:["taenia","solium","cerdo","cisticerc"],
+e:"huevo y oncosfera, cisticerco, escólex, proglótide grávida, adulto",
+f:{enf:"Teniasis (adulto) y cisticercosis (larva)",inf:"Cisticerco en carne de cerdo (teniasis) y huevo (cisticercosis)",hab:"Adulto en yeyuno; larva en músculo, ojo y cerebro",via:"Carne de cerdo con cisticercos; huevos fecal-orales para cisticercosis",dx:"Proglótides en heces; EITB e imagen para cisticercosis",tx:"Praziquantel, albendazol, niclosamida"},
+c:[["*Taenia solium*; fam. Taeniidae, orden Cyclophyllidea. Endémica en África, América Latina y Asia; en México han disminuido los casos.","Enfermedades: teniasis (adulto) y cisticercosis o neurocisticercosis (larva)."],
+["**Huevo y oncosfera:** 30-40 µm, embrióforo grueso con estrías radiales y larva hexacanto con 3 pares de ganchos.","**Cisticerco:** vesícula translúcida de ~1 cm con escólex envaginado. **Adulto:** 2-8 m; escólex con 4 ventosas y rostelo con dos hileras de ganchos; proglótides grávidas con 30 000-50 000 huevos."],
+["Definitivo: humano (adulto). Intermediario: cerdo; el humano puede ser intermediario accidental al ingerir huevos.","Infectante: cisticerco en carne cruda (teniasis) o huevo en alimentos y agua contaminados (cisticercosis). Autofecundación o fecundación cruzada."],
+["**Teniasis:** ventosas y ganchos fijan el escólex al yeyuno con daño local y respuesta inmune (mastocitos, eosinófilos, neutrófilos).","**Cisticercosis:** la oncosfera cruza la mucosa, llega por sangre a músculo, piel, ojo o cerebro y forma cisticercos."],
+["**Teniasis:** casi siempre asintomática; dolor abdominal, náuseas, diarrea o estreñimiento; rara pérdida de peso o anemia.","**Neurocisticercosis:** parenquimatosa con convulsiones, cefalea y déficits focales; extraparenquimatosa con meningitis, hidrocefalia, quistes racemosos o compresión medular. También ocular, muscular y subcutánea."],
+["**Teniasis:** coproparasitoscópico (3 muestras) y proglótides; los huevos no distinguen especies. *T. solium*: útero con 7-13 ramas por lado (tinta china). Concentración formol-éter, ELISA de coproantígenos, PCR, Ziehl-Neelsen.","**Cisticercosis:** resonancia o TC; EITB, Ab-ELISA y Ag-ELISA."],
+["**Teniasis:** praziquantel 5-10 mg/kg dosis única, albendazol 400 mg por 3 días o niclosamida 2 g (adultos).","**Cisticercosis:** antiparasitarios con corticosteroides y antiepilépticos; a veces cirugía."]],
+y:["El cerdo ingiere heces con huevos embrionados (oncosfera hexacanto).","La oncosfera cruza el intestino y llega por sangre a los tejidos.","Se forma el cisticerco, que puede persistir años.","El humano come carne con cisticercos; el escólex se evagina y se fija en el intestino delgado.","Se desarrolla la tenia adulta con proglótides hermafroditas.","Las proglótides grávidas salen con las heces y reinician el ciclo."]},
+{g:"Cestodos",k:"Taenia saginata",sl:"taenia-saginata",s:"Teniasis · tenia de la res",kw:["saginata","res","bovis"],
+e:"huevo, Cysticercus bovis, escólex, proglótide grávida, adulto",
+f:{enf:"Teniasis por tenia de la res",inf:"Cisticerco (Cysticercus bovis) en carne de res",hab:"Adulto en yeyuno; cisticerco en músculo de bovinos",via:"Carne de res cruda o mal cocida",dx:"Proglótides y huevos en heces; Graham",tx:"Praziquantel, niclosamida, albendazol"},
+c:[["*Taenia saginata*; fam. Taeniidae, orden Cyclophyllidea. Cosmopolita en zonas ganaderas; en México la prevalencia es baja (<1%) con subregistro.","Enfermedad: teniasis."],
+["**Huevo:** 30-35 µm, cáscara gruesa parcialmente estriada, oncosfera con 3 pares de ganchos.","**Cisticerco (*C. bovis*):** ~10 × 6 mm, un protoscólex invaginado, sin rostelo ni ganchos. **Adulto:** 4-20 m; escólex cuadrado de 1.5-2 mm sin rostelo ni ganchos; proglótides maduras con dos ovarios; útero grávido con 15-20 ramas; hasta 100 000 huevos por proglótide."],
+["Definitivo: humano. Intermediario: bovinos y rumiantes (cisticercos en músculo estriado).","Infectante: *Cysticercus bovis* en carne cruda. El bovino se infecta con pasto contaminado con heces."],
+["El escólex se fija con 4 ventosas en el intestino delgado. Las proglótides pueden migrar activamente por el ano o llegar a apéndice, útero y vías biliares (apendicitis, colangitis); raros obstrucción y perforación."],
+["Generalmente asintomática, salvo al pasar proglótides por las heces o el ano. Dolor abdominal, diarrea o estreñimiento, náuseas, cambios del apetito, pérdida de peso, insomnio y nerviosismo."],
+["Coproparasitoscópico: proglótides o huevos (no distinguen especie ni otras tenias); cinta de Graham perianal. Apoyo: tinta china, lactofenol, Ziehl-Neelsen, ELISA, Western blot."],
+["Praziquantel 5-10 mg/kg dosis única; niclosamida 2 g (adultos) o 50 mg/kg (niños); albendazol 400 mg al día por 3 días. Precaución si se sospecha cisticercosis (se reportaron convulsiones)."]],
+y:["Los bovinos ingieren pasto con proglótides y huevos.","La oncosfera cruza la pared intestinal y por sangre llega al músculo estriado.","Se forma *Cysticercus bovis* (infectante).","El humano come la carne; el escólex se evagina y se fija con 4 ventosas.","Se desarrolla la tenia adulta.","Las proglótides grávidas salen con las heces."]},
+{g:"Cestodos",k:"Hymenolepis nana",sl:"hymenolepis-nana",s:"Himenolepiasis · tenia enana",kw:["hymenolepis","nana","enana"],
+e:"huevo y oncosfera, cisticercoide, escólex, adulto, proglótides",
+f:{enf:"Himenolepiasis",inf:"Huevo, infectante de inmediato",hab:"Intestino delgado, con cisticercoide en la vellosidad",via:"Fecal-oral por huevos y autoinfección interna",dx:"Huevos en heces en fresco, concentración de Faust y Kato-Katz",tx:"Praziquantel, nitazoxanida, albendazol"},
+c:[["*Hymenolepis nana* (tenia enana); fam. Hymenolepididae. El cestodo más pequeño y frecuente en humanos (1.5-4 cm × 1 mm); más frecuente en niños."],
+["**Huevo:** 30-50 µm, esférico u ovalado, doble membrana, oncosfera con 3 pares de ganchos.","**Cisticercoide:** ~300 µm en las vellosidades. **Adulto:** 15-40 mm; escólex con 4 ventosas y rostelo retráctil con 20-30 ganchos; proglótides más anchas que largas."],
+["El humano es hospedero definitivo. El huevo es infectante de inmediato al salir en las heces, lo que permite la **autoinfección** (interna o externa)."],
+["La fijación con rostelo y ventosas causa trauma y erosión del epitelio, enteritis leve a moderada, autoinfección que cronifica y efecto tóxico-alérgico por antígenos absorbidos."],
+["Asintomática en infecciones leves. Graves: diarrea, anorexia, náuseas, prurito anal (se confunde con oxiuros), debilidad, cefalea, irritabilidad, pérdida de peso, eosinofilia."],
+["Coproparasitoscópico en fresco; concentración (flotación de Faust o sedimentación); Kato-Katz para estimar la carga parasitaria."],
+["Praziquantel es el tratamiento de elección; alternativas: nitazoxanida y albendazol."]],
+y:["Eliminación de huevos.","Ingestión de huevos.","Liberación de la oncosfera.","Formación del cisticercoide en la vellosidad.","Desarrollo del adulto.","Producción de huevos.","Autoinfección interna."]},
+{g:"Cestodos",k:"Hymenolepis diminuta",sl:"hymenolepis-diminuta",s:"Himenolepiasis · tenia de la rata",kw:["diminuta","rata"],
+e:"huevo, cisticercoide, adulto, escólex, artrópodo hospedero",
+f:{enf:"Himenolepiasis por la tenia de la rata",inf:"Cisticercoide dentro de un artrópodo",hab:"Intestino delgado de ratas y ratones (humano accidental)",via:"Ingesta accidental de insectos en cereales, harinas y galletas",dx:"Huevos grandes sin filamentos polares en heces seriadas",tx:"[No hay información]"},
+c:[["*Hymenolepis diminuta* (tenia de la rata); fam. Hymenolepididae. Hospedero natural: ratas y ratones; el humano es accidental. Cosmopolita, rara en humanos."],
+["**Huevo:** 60-85 µm, esférico, amarillento, sin filamentos polares (mayor que el de *H. nana*), oncosfera con 6 ganchos.","**Cisticercoide:** en el hemocele del artrópodo, con cercómero. **Adulto:** 20-60 cm × 3-4 mm; escólex con 4 ventosas y rostelo rudimentario sin ganchos."],
+["Intermediario: artrópodos (*Tribolium*, *Tenebrio*, pulgas, cucarachas). Infectante: cisticercoide en el insecto ingerido con granos, harinas o galletas. **No hay autoinfección**: el huevo debe pasar por un artrópodo."],
+["Irritación mecánica por las ventosas, competencia por nutrientes y respuesta local Th2 (eosinofilia, mastocitos, células caliciformes) observada en roedores."],
+["Frecuentemente asintomática; dolor abdominal cólico, náuseas, diarrea leve intermitente, hiporexia, irritabilidad, cefalea, mareo, prurito anal ocasional y eosinofilia leve."],
+["Fresco con solución salina 0.85% y lugol; concentración (Ritchie o Faust); Kato-Katz. Muestras seriadas en 3 días alternos por la eliminación intermitente."],
+["[No hay información] sobre el tratamiento en las diapositivas; consúltalo en tu material de clase."]],
+y:["El roedor (o el humano) elimina huevos en las heces.","Un artrópodo ingiere los huevos.","La oncosfera cruza el intestino del insecto y forma el cisticercoide en el hemocele.","El hospedero definitivo ingiere el artrópodo.","En el intestino delgado el escólex se evagina y se fija.","Madura en ~3 semanas y vuelve a eliminar huevos."]},
+{g:"Trematodos",k:"Schistosoma spp.",sl:"schistosoma",s:"Esquistosomiasis · S. mansoni, S. japonicum, S. haematobium",kw:["schistosoma","mansoni","japonicum","haematobium","esquistosoma","bilharzia"],
+e:"huevo de S. mansoni, huevo de S. haematobium, huevo de S. japonicum, miracidio, cercaria, adultos, caracol",
+f:{enf:"Esquistosomiasis (bilharziasis)",inf:"Cercaria de cola bífida",hab:"Venas mesentéricas o plexo venoso vesical",via:"Penetración cutánea al contacto con agua dulce con caracoles",dx:"Huevos con espina en heces u orina; antígeno CCA en orina",tx:"Praziquantel"},
+c:[["Género *Schistosoma*, clase Trematoda, subclase Digenea. Dioicos (únicos entre los digeneos).","*S. mansoni* (África y América; caracol *Biomphalaria*), *S. japonicum* (Asia; *Oncomelania*), *S. haematobium* (África y Medio Oriente; *Bulinus*). México no es endémico."],
+["**Huevos:** *S. mansoni* 114-180 µm con espina lateral grande; *S. haematobium* 112-170 µm con espina terminal; *S. japonicum* 70-100 µm con espina lateral rudimentaria.","**Estadios:** miracidio ciliado, esporocisto, cercaria (0.5 mm, cola bífida), esquistosómulo y adulto. El macho robusto tiene canal ginecóforo que aloja a la hembra."],
+["Definitivo: humano y otros mamíferos. Intermediario: caracol de agua dulce específico. Las cercarias penetran la piel y pierden la cola. Reproducción asexual en el caracol y sexual en el humano."],
+["Los huevos retenidos liberan antígenos que activan macrófagos, eosinófilos y linfocitos T y forman granulomas. El adulto evade la inmunidad cubriéndose con proteínas del huésped.","**Fibrosis de Symmers** (tallo de pipa) en *S. mansoni* y *S. japonicum*: hipertensión portal y várices. *S. haematobium*: carcinoma escamoso de vejiga (IARC grupo 1). Neuroesquistosomiasis por *S. japonicum*."],
+["**Aguda:** dermatitis por cercarias (prurito, ronchas) y fiebre de Katayama (fiebre, escalofríos, tos, mialgias, urticaria, eosinofilia).","**Crónica:** intestinal y hepatoesplénica (dolor, diarrea sanguinolenta, hepatoesplenomegalia); urinaria y genital (hematuria, disuria, dolor pélvico); pulmonar; neurológica (convulsiones, mielitis)."],
+["Kato-Katz en heces; orina por filtración o centrifugación (*S. haematobium*); antígeno catódico circulante (CCA) en orina; PCR; concentración de Ritchie; imagen y biopsia; eclosión de miracidios para confirmar que los huevos están vivos."],
+[N("Praziquantel trata todas las especies principales: 40 mg/kg en dos dosis para *S. mansoni* y *S. haematobium*; 60 mg/kg en tres dosis para *S. japonicum*.",U.sch,"CDC – Clinical Care of Schistosomiasis")]],
+y:["Los huevos con miracidio salen en heces u orina al agua.","Eclosionan y los miracidios nadan.","Penetran un caracol: esporocistos y luego cercarias.","Las cercarias salen del caracol y penetran la piel (pierden la cola: esquistosómulos).","Migran por la sangre a pulmones e hígado y maduran.","Los adultos se establecen en venas intestinales o urogenitales.","Las hembras ponen huevos que salen por heces u orina."]},
+{g:"Trematodos",k:"Fasciola hepatica",sl:"fasciola-hepatica",s:"Fasciolosis · duela del hígado",kw:["fasciola","hepatica"],
+e:"huevo operculado, miracidio, redia, cercaria, metacercaria, adulto",
+f:{enf:"Fasciolosis",inf:"Metacercaria en plantas acuáticas",hab:"Conductos biliares",via:"Ingesta de berros y vegetales acuáticos crudos",dx:"Huevo operculado de 130-150 µm; coproantígeno ELISA",tx:"Triclabendazol"},
+c:[["*Fasciola hepatica*; clase Trematoda, orden Echinostomida, fam. Fasciolidae. Cosmopolita.","Definitivo: ovejas, vacas y ocasionalmente el humano. Intermediario: caracol *Lymnaea*."],
+["**Huevo:** operculado, 130-150 µm, no embrionado. Estadios: miracidio, esporocisto, redia, cercaria (250-300 µm con cola) y metacercaria (quiste de 0.2-0.3 mm).","**Adulto:** foliáceo, 2-3 × 1-1.5 cm, marrón; ventosa oral y ventral; hermafrodita."],
+["Infectante: metacercaria adherida a plantas acuáticas (berros). El jugo gástrico disuelve el quiste y libera la larva, que llega a los conductos biliares y madura."],
+["**Fase hepática:** las larvas atraviesan la pared intestinal y la cápsula de Glisson y excavan túneles con enzimas proteolíticas: necrosis, hemorragia e inflamación eosinofílica.","**Fase biliar:** los adultos irritan el epitelio: hiperplasia, fibrosis periductal, obstrucción y colestasis; en infecciones masivas, cirrosis biliar."],
+["**Aguda:** dolor en hipocondrio derecho, fiebre en brotes, hepatomegalia dolorosa, urticaria, eosinofilia marcada.","**Crónica:** cólico biliar, ictericia, náuseas tras comidas grasas, colangitis o colecistitis, hepatomegalia."],
+["Coproparasitoscópico seriado (3 muestras; huevo solo en fase crónica), Kato-Katz, sedimentación (Ritchie, Lumbreras), bilis o aspirado duodenal, PCR, coproantígeno ELISA (infección activa) y ultrasonido hepatobiliar."],
+[N("Triclabendazol es el fármaco de elección (dos dosis de 10 mg/kg con 12 horas de diferencia). El praziquantel no se recomienda para fasciolosis.",U.fas,"CDC – Clinical Overview of Fasciola")]],
+y:["Los adultos viven en conductos biliares y los huevos salen con la bilis y las heces.","En el agua, el miracidio se forma en 9-15 días y rompe el opérculo.","Penetra un caracol *Lymnaea*: esporocisto, redias y cercarias.","La cercaria sale, nada y se enquista como metacercaria en plantas acuáticas.","El hospedero ingiere la planta; el jugo gástrico libera la larva.","Llega a los conductos biliares y madura a adulto."]},
+{g:"Trematodos",k:"Paragonimus",sl:"paragonimus",s:"Paragonimosis · duela del pulmón",kw:["paragonimus","mexicanus","westermani"],
+e:"huevo operculado, adulto, metacercaria, cangrejo, caracol, radiografía de tórax",
+f:{enf:"Paragonimosis (hemoptisis parasitaria)",inf:"Metacercaria en cangrejos de agua dulce",hab:"Pulmón, en cápsula fibrosa",via:"Ingesta de cangrejos o langostinos crudos o mal cocidos",dx:"Huevos operculados en esputo",tx:"Praziquantel, triclabendazol"},
+c:[["*Paragonimus*: 8 especies patógenas (*westermani, skrjabini, miyazakii, heterotremus, africanus, uterobilateralis, kellicotti, mexicanus*). ~22 millones de afectados.","En México (*P. mexicanus*): Colima, Puebla, Hidalgo, San Luis Potosí, Michoacán, Nayarit; también Yucatán, Veracruz, Tabasco y Chiapas."],
+["**Adulto:** hermafrodita, 8-16 × 4-8 mm, rojo-café en forma de grano de café, tegumento espinoso, ventosa oral y acetábulo de tamaño similar.","**Huevo:** operculado, 40-50 × 70-80 µm, rojo-anaranjado, no embrionado (~20 000 al día)."],
+["Intermediarios: caracol de agua dulce (*Aroapyrgus*) y cangrejo (*Pseudothelphusa*), con metacercarias en el hepatopáncreas. Definitivos: humano y carnívoros (perros, gatos, felinos, cerdos).","Infección por crustáceos crudos o por utensilios contaminados."],
+["La metacercaria cruza la pared gástrica o duodenal, pasa a la cavidad abdominal y por el diafragma al tórax; se aloja cerca de bronquiolos en nódulos fibrosos con granulomas. Migración errática posible (SNC, peritoneo, piel, hígado). Vive ~6 años (hasta 20)."],
+["**Aguda:** dolor abdominal cambiante, tos seca, náuseas, vómito, fiebre, urticaria, eosinofilia; pleuritis.","**Crónica pulmonar:** tos con esputo hemoptoico o achocolatado, hemoptisis, disnea, dolor pleural; se confunde con tuberculosis. Derrame pleural y neumotórax."],
+["Huevos en esputo (examinar de inmediato o fijar; si es espeso, NaOH o KOH al 3% y centrifugar) o en heces; se ven huevos, eritrocitos y cristales de Charcot-Leyden. Radiografía de tórax con quistes anulares."],
+["Tus diapositivas mencionan cloroquina (sola o con emetina) y señalan que el tratamiento no es adecuado.",N("Praziquantel es el fármaco de elección (25 mg/kg por vía oral, tres veces al día durante 2 días); triclabendazol es alternativa.",U.par,"CDC – Clinical Overview of Paragonimiasis")]],
+y:["Los huevos salen en el esputo (o en heces si se degluten).","En agua, en 2-8 semanas eclosiona el miracidio.","Entra al caracol: esporoquiste, redias y cercarias.","Las cercarias infectan al cangrejo: metacercarias en el hepatopáncreas.","El humano ingiere el cangrejo crudo.","Las larvas cruzan duodeno y cavidad abdominal, atraviesan el diafragma y llegan al pulmón.","Maduran a adultos (8-10 semanas) y ponen huevos."]}
+];
+
+const CATS=[["estadios","Estadios y estructuras"],["ciclo","Ciclo de vida"],["vector","Vector y transmisión"],["signos","Signos y síntomas"]];
+const SEC=["1. Especies y enfermedad","2. Morfología y estadios","3. Transmisión: hospedero, forma infectante, reproducción","4. Patogenia","5. Signos y síntomas","6. Diagnóstico de laboratorio","7. Tratamiento"];
+const SECIMG={1:"estadios",2:"vector",4:"signos"};
+const FQ=[["enf","¿Qué enfermedad causa {k}?","Enfermedad"],["inf","¿Cuál es la forma infectante de {k}?","Forma infectante"],["hab","¿Dónde se localiza {k} en el hospedero?","Localización"],["via","¿Cómo se transmite {k}?","Transmisión"],["dx","¿Qué método de laboratorio es clave para {k}?","Diagnóstico"],["tx","¿Cuál es el tratamiento de {k}?","Tratamiento"]];
+const A=document.getElementById("a"),PG=document.getElementById("p"),BN=document.getElementById("bn");
+const n=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const fm=s=>s.replace(/\*\*\*(.+?)\*\*\*/g,"<b><i>$1</i></b>").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/\[\[(.+?)\|(.+?)\]\]/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+const li=t=>t[0]=="!"?'<li class="n"><b class="t">[No había originalmente esto; la fuente es de:]</b> '+fm(t.slice(1))+"</li>":"<li>"+fm(t)+"</li>";
+const sn=p=>p.k;
+const IMG=[];
+async function scan(){
+ if(location.protocol=="file:"){BN.textContent="Estás abriendo el archivo directo. Para ver tus imágenes, inicia el servidor: python3 -m http.server 8000 en esta carpeta y abre http://localhost:8000";BN.style.display="block"}
+ const jobs=[];
+ P.forEach(p=>{p.im={};CATS.forEach(([c])=>{p.im[c]=[];jobs.push(fetch("imagenes/"+p.sl+"/"+c+"/").then(r=>r.ok?r.text():"").catch(()=>"").then(t=>{
+  const d=new DOMParser().parseFromString(t,"text/html");
+  p.im[c]=[...d.querySelectorAll("a")].map(a=>a.getAttribute("href")||"").filter(h=>/\.(jpe?g|png|webp|gif|svg|avif)$/i.test(h)).map(h=>{const f=decodeURIComponent(h.split("/").pop());return{p,c,src:"imagenes/"+p.sl+"/"+c+"/"+encodeURI(f),label:f.replace(/\.[^.]+$/,"").replace(/^[\d\s._-]+/,"").replace(/[_-]+/g," ").trim()||f}})
+ }))})});
+ await Promise.all(jobs);
+ P.forEach(p=>CATS.forEach(([c])=>IMG.push(...p.im[c])));
+}
+const QP=()=>IMG.filter(x=>x.c!="ciclo");
+const none=()=>{A.innerHTML='<div class="box"><p>Aún no hay imágenes para esta práctica.</p><p class="s">Coloca tus imágenes en <b>imagenes/&lt;parásito&gt;/estadios, vector o signos</b>; el nombre del archivo será la respuesta (por ejemplo huevo_fertil.jpg).</p></div>'};
+// ---------- GUÍA
+function guia(i=0){
+ PG.textContent="Guía de estudio · mismo orden en cada parásito";
+ let h='<div class="nv">';
+ ["Nematodos","Cestodos","Trematodos"].forEach(g=>{h+='<div class="gl"><span>'+g+'</span>'+P.map((p,j)=>p.g==g?'<button class="tg'+(j==i?" on":"")+'" data-i="'+j+'">'+p.k+"</button>":"").join("")+"</div>"});
+ h+='<div class="gl"><button class="tg'+(i==P.length?" on":"")+'" data-i="'+P.length+'">Matriz comparativa</button></div></div>';
+ if(i==P.length){h+='<div class="w"><table><tr><th>Parásito<th>Enfermedad<th>Forma infectante<th>Localización<th>Transmisión<th>Diagnóstico<th>Tratamiento</tr>'+P.map(p=>"<tr><td>"+p.k+"<td>"+["enf","inf","hab","via","dx","tx"].map(k=>p.f[k]).join("<td>")+"</tr>").join("")+"</table></div>"}
+ else{const p=P[i],im=(c)=>p.im&&p.im[c]?p.im[c]:[];
+  const fg=c=>im(c).length?'<div class="fg">'+im(c).map(y=>'<figure><img src="'+y.src+'" alt=""><figcaption><b>'+y.label+"</b></figcaption></figure>").join("")+"</div>":"";
+  h+='<div class="hd"><h2><i>'+p.k+"</i></h2><p>"+p.s+'</p></div><div class="gg">'+p.c.map((x,j)=>'<section class="c"><h3>'+SEC[j]+"</h3><ul>"+x.map(li).join("")+"</ul>"+(SECIMG[j]?fg(SECIMG[j]):"")+"</section>").join("")+'<section class="c"><h3>8. Orden del ciclo de vida</h3><ol>'+p.y.map(t=>"<li>"+fm(t)+"</li>").join("")+"</ol>"+fg("ciclo")+"</section></div>"}
+ A.innerHTML=h;A.querySelectorAll(".tg").forEach(b=>b.onclick=()=>guia(+b.dataset.i));window.scrollTo(0,0)}
+// ---------- TARJETAS
+const FC=()=>[...P.flatMap(p=>FQ.filter(([k])=>p.f[k]&&p.f[k][0]!="[").map(([k,q,t])=>({id:"f:"+p.sl+":"+k,k:"d",f:"<b>"+p.k+"</b><br>"+t+"?",b:"<b>"+p.f[k]+"</b>",g:p.k}))),...QP().map(x=>({id:"i:"+x.src,k:"i",f:'<img src="'+x.src+'" alt="">',b:"<b>"+x.p.k+" · "+x.label+"</b>",g:x.p.k}))];
+let fl,fx,fc;
+const ld=()=>{try{return JSON.parse(localStorage.getItem("pfh")||"{}")}catch(e){return{}}},sv=o=>{try{localStorage.setItem("pfh",JSON.stringify(o))}catch(e){}};
+function tarj(){PG.textContent="Tarjetas · repetición espaciada";const o=ld(),all=FC(),dom=all.filter(c=>(o[c.id]||0)>=3).length;
+ A.innerHTML='<div class="box"><p>Dominadas: '+dom+" / "+all.length+'</p><p class="s">Sesiones de 10 tarjetas; las que fallas vuelven más seguido. El progreso se guarda en este navegador.</p><button class="tg" data-m="a">Todas</button><button class="tg" data-m="i">Solo imágenes</button><button class="tg" data-m="d">Solo datos</button><br><button id="rz">Reiniciar progreso</button></div>';
+ A.querySelectorAll(".tg").forEach(b=>b.onclick=()=>ts(b.dataset.m));document.getElementById("rz").onclick=()=>{sv({});tarj()}}
+function ts(m){const o=ld();fl=FC().filter(c=>m=="a"||c.k==m).map(c=>[(o[c.id]||0)+Math.random()*2,c]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);fx=0;fc=0;if(!fl.length)return none();tc()}
+function tc(){
+ if(fx>=fl.length){A.innerHTML='<div class="box f"><p>Sesión terminada: sabías '+fc+" de "+fl.length+'</p><button id="tb">Volver</button></div>';PG.textContent="fin";document.getElementById("tb").onclick=tarj;return}
+ const c=fl[fx];PG.textContent="Tarjeta "+(fx+1)+" de "+fl.length+" · "+c.g;
+ A.innerHTML='<div class="box card" id="cd">'+c.f+'<p class="s">Toca para ver la respuesta</p></div><div id="ra" style="display:none"><button id="n0">No la sabía</button> <button id="n1">La sabía</button></div>';
+ const cd=document.getElementById("cd");
+ cd.onclick=()=>{if(cd.dataset.v)return;cd.dataset.v=1;cd.innerHTML=c.f+'<div class="bk">'+c.b+"</div>";document.getElementById("ra").style.display=""};
+ const mk=ok=>()=>{const o=ld();o[c.id]=ok?Math.min(4,(o[c.id]||0)+1):0;sv(o);if(ok)fc++;fx++;tc()};
+ document.getElementById("n0").onclick=mk(0);document.getElementById("n1").onclick=mk(1)}
+// ---------- UNIR
+function unir(){
+ const pool=QP();if(pool.length<2)return none();
+ PG.textContent="Unir · toca una imagen y luego su nombre";
+ const it=sh(pool).slice(0,5),nm=sh(it.map((x,k)=>[x,k]));let sel=null,ok=0,er=0;
+ A.innerHTML='<div class="mg">'+it.map((x,k)=>'<button class="mi" data-k="'+k+'"><img src="'+x.src+'" alt=""></button>').join("")+"</div><div>"+nm.map(([x,k])=>'<button class="mn" data-k="'+k+'">'+x.p.k+" · "+x.label+"</button>").join("")+'</div><div class="r" id="ur"></div>';
+ const ur=document.getElementById("ur"),mi=[...A.querySelectorAll(".mi")],mn=[...A.querySelectorAll(".mn")];
+ mi.forEach(b=>b.onclick=()=>{mi.forEach(c=>c.classList.remove("sel"));b.classList.add("sel");sel=b.dataset.k});
+ mn.forEach(b=>b.onclick=()=>{
+  if(sel===null){ur.className="r no";ur.textContent="Primero toca una imagen.";return}
+  if(b.dataset.k===sel){const i=mi[+sel];i.classList.remove("sel");i.classList.add("ok");i.disabled=true;b.classList.add("ok");b.disabled=true;sel=null;ok++;ur.className="r ok";ur.textContent="Correcto";
+   if(ok==it.length){ur.textContent="Listo: "+er+" error"+(er==1?"":"es");const r=document.createElement("button");r.textContent="Otra ronda";r.onclick=unir;A.appendChild(r)}}
+  else{er++;b.classList.add("no");setTimeout(()=>b.classList.remove("no"),700);ur.className="r no";ur.textContent="Ese no es, intenta otra vez."}})}
+// ---------- TEST DE IMÁGENES
+let q,qi,pts,miss=[],done;
+function testi(){q=sh(QP());qi=0;pts=0;miss=[];if(!q.length)return none();ti()}
+function ti(){
+ if(qi>=q.length){A.innerHTML='<div class="box f"><p>Resultado: '+pts+" / "+q.length*2+" puntos</p>"+(miss.length?'<p class="s">Para repasar: '+miss.map(x=>x.p.k+" ("+x.label+")").join(", ")+"</p>":"")+'<button id="rs">Repetir</button></div>';PG.textContent="fin";document.getElementById("rs").onclick=testi;return}
+ const x=q[qi];done=false;PG.textContent="Imagen "+(qi+1)+" de "+q.length+" · 1 punto por parásito y 1 por estructura o estadio";
+ A.innerHTML='<div class="box"><img src="'+x.src+'" alt="Imagen a identificar"><label for="par">Parásito</label><input id="par" autocomplete="off"><div class="r" id="r1"></div><label for="fas">Estadio, estructura o signo</label><input id="fas" autocomplete="off"><div class="r" id="r2"></div><button id="b">Comprobar</button></div>';
+ document.getElementById("b").onclick=go;A.querySelectorAll("input").forEach(e=>e.onkeydown=k=>{if(k.key==="Enter")go()});document.getElementById("par").focus()}
+function go(){
+ const x=q[qi];if(done){qi++;ti();return}
+ done=true;let bad=0;
+ [["par","r1",v=>x.p.kw.some(k=>v.includes(k)),x.p.k],["fas","r2",v=>{const l=n(x.label);return v.length>=3&&(l.includes(v)||v.includes(l))},x.label]].forEach(([id,r,f,t])=>{
+  const e=document.getElementById(id),ok=f(n(e.value));if(ok)pts++;else bad=1;e.classList.add(ok?"ok":"no");e.readOnly=true;
+  const d=document.getElementById(r);d.className="r "+(ok?"ok":"no");d.textContent=ok?"Correcto: "+t:"Era: "+t});
+ if(bad)miss.push(x);document.getElementById("b").textContent=qi+1<q.length?"Siguiente":"Ver resultado"}
+// ---------- REPASO DE IMÁGENES
+function repaso(){
+ PG.textContent="Repaso de imágenes";if(!IMG.length)return none();
+ A.innerHTML=P.filter(p=>CATS.some(([c])=>p.im[c].length)).map(p=>'<div class="hd"><h2><i>'+p.k+'</i></h2></div><div class="gr">'+CATS.flatMap(([c,t])=>p.im[c].map(x=>'<div class="box"><img src="'+x.src+'" alt=""><b>'+x.label+'</b><div class="s">'+t+"</div></div>")).join("")+"</div>").join("")}
+// ---------- TEORÍA (opción múltiple generada de los datos)
+const tk=s=>s.split(",").map(x=>n(x)),wd=s=>n(s).split(/[^a-z0-9]+/).filter(w=>w.length>=7);
+let tl,ti2,tp,tm;
+function gen(sc){const out=[];P.filter(p=>sc=="Todos"||p.g==sc).forEach(p=>FQ.forEach(([k,t])=>{const a=p.f[k];if(!a||a[0]=="[")return;const ta=tk(a),wa=wd(a);
+ const pool=[...new Set(P.filter(o=>o!==p&&o.f[k]&&o.f[k][0]!="["&&!tk(o.f[k]).some(x=>ta.includes(x))&&!wd(o.f[k]).some(w=>wa.includes(w))).map(o=>o.f[k]))];
+ if(pool.length<3)return;out.push({g:p.k,q:t.replace("{k}",p.k),a,o:sh(pool).slice(0,3)})}));return out}
+function teoria(){PG.textContent="Test de teoría · elige un tema";A.innerHTML='<div class="box"><p>Elige el tema (preguntas generadas de la guía, 15 por sesión):</p>'+["Todos","Nematodos","Cestodos","Trematodos"].map(g=>'<button class="tg" data-g="'+g+'">'+g+"</button>").join("")+"</div>";A.querySelectorAll(".tg").forEach(b=>b.onclick=()=>tq(b.dataset.g))}
+function tq(g){tl=sh(gen(g)).slice(0,15);ti2=0;tp=0;tm=[];tshow()}
+function tshow(){
+ if(ti2>=tl.length){A.innerHTML='<div class="box f"><p>Resultado: '+tp+" / "+tl.length+"</p>"+(tm.length?'<p class="s" style="text-align:left">Para repasar:<br>'+tm.map(x=>"• "+x.q+" → "+x.a).join("<br>")+"</p>":"")+'<button id="tr">Elegir otro tema</button></div>';PG.textContent="fin";document.getElementById("tr").onclick=teoria;return}
+ const x=tl[ti2],o=sh([x.a,...x.o]);PG.textContent="Pregunta "+(ti2+1)+" de "+tl.length+" · "+x.g;
+ A.innerHTML='<div class="box"><p><b>'+x.q+"</b></p>"+o.map(t=>'<button class="op">'+t+"</button>").join("")+'<div class="r" id="ex"></div><button id="nx" style="display:none">Siguiente</button></div>';
+ const bs=[...A.querySelectorAll(".op")];
+ bs.forEach(b=>b.onclick=()=>{const ok=b.textContent==x.a;if(ok)tp++;else tm.push(x);bs.forEach(c=>{c.disabled=true;if(c.textContent==x.a)c.classList.add("ok")});if(!ok)b.classList.add("no");const e=document.getElementById("ex");e.className="r "+(ok?"ok":"no");e.textContent=ok?"Correcto.":"Era: "+x.a;const nx=document.getElementById("nx");nx.style.display="";nx.textContent=ti2+1<tl.length?"Siguiente":"Ver resultado";nx.onclick=()=>{ti2++;tshow()}})}
+// ---------- ARRANQUE
+const M={mg:guia,mf:tarj,mu:unir,mt:testi,mr:repaso,mq:teoria};
+Object.keys(M).forEach(id=>document.getElementById(id).onclick=()=>M[id](id=="mg"?0:undefined));
+scan().then(()=>guia(0));
+
+</script></main></body></html>
